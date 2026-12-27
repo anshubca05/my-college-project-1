@@ -24,11 +24,11 @@ button{padding:8px 16px;border:none;border-radius:5px;cursor:pointer;font-weight
 
 <div class="card">
 <h3>📄 Generate Paper</h3>
-<input id="college" value="DISHA BHARTI COLLEGE OF MANAGEMENT AND EDUCATION, SRE">
+<input id="college" value="DISHA BHARTI COLLEGE OF MANAGEMENT AND EDUCATION, SRE" placeholder="Enter College Name">
 <!-- NAYA BOX 1: Exam Title -->
-<input id="examTitle" value="FIRST SESSIONAL EXAMINATION - 2026">
-<div class="two-col"><input id="class" value="BCA - Semester V"><input id="subject" value="Java Programming"></div>
-<div class="two-col"><input id="time" value="2 hours"><input id="maxMarks" value="60"></div>
+<input id="examTitle" value="FIRST SESSIONAL EXAMINATION - 2026" placeholder="Enter Exam Title">
+<div class="two-col"><input id="class" value="BCA - Semester V" placeholder="Enter Class"><input id="subject" value="Java Programming" placeholder="Enter Subject"></div>
+<div class="two-col"><input id="time" value="2 hours" placeholder="Enter Time"><input id="maxMarks" value="60" placeholder="Enter Max Marks"></div>
 <div id="questionsContainer"></div>
 <div style="display:flex;gap:12px;margin-top:18px">
 <button onclick="addQuestion()" style="background:#00b894;color:white;flex:1;padding:12px">+ Add Question</button>
@@ -67,11 +67,12 @@ function renumberSubs(qId){ [...document.getElementById('subs_'+qId).children].f
 // NAYA FUNCTION: New Paper
 function newPaper(){
   if(!confirm("Start a new paper? The previous written content will be removed.")) return;
-  document.getElementById('examTitle').value = "FIRST SESSIONAL EXAMINATION - 2026";
-  document.getElementById('class').value = "BCA - Semester V";
-  document.getElementById('subject').value = "Java Programming";
-  document.getElementById('time').value = "2 hours";
-  document.getElementById('maxMarks').value = "60";
+  document.getElementById('college').value = "";
+document.getElementById('examTitle').value = "";
+document.getElementById('class').value = "";
+document.getElementById('subject').value = "";
+document.getElementById('time').value = "";
+document.getElementById('maxMarks').value = "";
   document.getElementById('questionsContainer').innerHTML = "";
   qCount = 0;
   addQuestion(); addQuestion();
