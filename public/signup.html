@@ -63,10 +63,10 @@ function toggle(){
 
 async function signup(){
  let u=username.value.trim(), p=password.value.trim();
- if(!u||!p){msg.innerText='Username & Password bharo';return}
+ if(!u||!p){msg.innerText='Please enter Username & Paasword';return}
  let res=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
  let data=await res.json();
- if(data.success){msg.style.color='green';msg.innerText='Ban gaya! Login karo';setTimeout(()=>location.href='login.html',1000)}else{msg.innerText=data.msg}
+ if(data.success){msg.style.color='green';msg.innerText='Account created successfully! Please login';setTimeout(()=>location.href='login.html',1000)}else{msg.innerText=data.msg}
 }
 </script>
 </body>

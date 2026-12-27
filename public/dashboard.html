@@ -66,7 +66,7 @@ function renumberSubs(qId){ [...document.getElementById('subs_'+qId).children].f
 
 // NAYA FUNCTION: New Paper
 function newPaper(){
-  if(!confirm("Naya paper start karna hai? Purana likha hua hat jayega.")) return;
+  if(!confirm("Start a new paper? The previous written content will be removed.")) return;
   document.getElementById('examTitle').value = "FIRST SESSIONAL EXAMINATION - 2026";
   document.getElementById('class').value = "BCA - Semester V";
   document.getElementById('subject').value = "Java Programming";
@@ -98,12 +98,12 @@ async function loadMyPapers(){
 }
 async function loadRecycleBin(){
   let res=await fetch('/api/recycle-bin/'+username); let papers=await res.json();
-  if(papers.length==0) recycleList.innerHTML=`<div class="center-msg">✨ Bin clean! Full safai hai 🧹😂</div>`;
+  if(papers.length==0) recycleList.innerHTML=`<div class="center-msg">Bin is clean!</div>`;
   else recycleList.innerHTML=papers.map(p=>`<div style="border-bottom:1px dashed #ccc;padding:8px 0;display:flex;justify-content:space-between"><div><b>${p.subject}</b><br><small>${p.deletedAt}</small></div><div><button onclick="restorePaper('${p.file}')">Restore</button><button onclick="permanentDelete('${p.file}')">Forever</button></div></div>`).join('');
 }
 async function deletePaper(file){ await fetch('/api/delete-paper',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,file})}); loadMyPapers(); }
 async function restorePaper(file){ await fetch('/api/restore-paper',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,file})}); loadMyPapers(); }
-async function permanentDelete(file){ if(!confirm("Pakka delete?")) return; await fetch('/api/permanent-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,file})}); loadMyPapers(); }
+async function permanentDelete(file){ if(!confirm("Are you sure you want to delete permanently?")) return; await fetch('/api/permanent-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,file})}); loadMyPapers(); }
 function logout(){ localStorage.clear(); location.href='login.html'; }
 addQuestion(); addQuestion(); loadMyPapers();
 </script></body></html>
