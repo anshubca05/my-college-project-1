@@ -46,16 +46,16 @@ app.post('/api/generate-paper', (req, res) => {
   doc.pipe(fs.createWriteStream(filePath));
   
   // Header
-doc.fontSize(11).font('Helvetica-Bold').text(college.toUpperCase(), { align: 'center' });
+doc.fontSize(18).font('Helvetica-Bold').text(college.toUpperCase(), { align: 'center' });
 doc.moveDown(0.3);
-doc.text(`${examTitle || 'FIRST SESSIONAL EXAMINATION - 2026'}`, { align: 'center' });
+doc.fontSize(14).text(`${examTitle || 'FIRST SESSIONAL EXAMINATION - 2026'}`, { align: 'center' });
 doc.moveDown(0.5);
 
 // Roll No. add kiya hai yaha
-doc.font('Helvetica').fontSize(11).text(`Roll No: ____________________`, { align: 'right' });
+doc.font('Helvetica').fontSize(12).text(`Roll No: ____________________`, { align: 'right' });
 doc.moveDown(0.3);
 
-doc.font('Helvetica').fontSize(10).text(`Class: ${className}`, { align: 'center' });
+doc.font('Helvetica').fontSize(13).text(`Class: ${className}`, { align: 'center' });
 doc.text(`Subject: ${subject}`, { align: 'center' });
 doc.moveDown(0.5);
 doc.text(`Time: ${time}`, { width: 250, continued: true });
@@ -68,15 +68,16 @@ doc.moveDown(1);
 
   // Questions
   questions.forEach((q, i) => {
-    doc.font('Helvetica-Bold').fontSize(11).text(`Q${i+1}. ${q.title} ${q.marks ? `(${q.marks})` : ''}`);
+    doc.font('Helvetica-Bold').fontSize(14).text(`Q${i+1}. ${q.title} ${q.marks ? `(${q.marks})` : ''}`);
     doc.moveDown(0.3);
-    doc.font('Helvetica').fontSize(10);
+    doc.font('Helvetica').fontSize(13);
     q.subs.forEach((s, j) => {
       let letter = String.fromCharCode(97 + j); // a, b, c...
+      doc.moveDown(0.3);
       doc.text(`   ${letter}) ${s}`, { width: 480 });
-      doc.moveDown(0.2);
+      doc.moveDown(0.5);
     });
-    doc.moveDown(0.8);
+    doc.moveDown(1.5);
   });
 
   doc.end();
@@ -149,4 +150,4 @@ app.post('/api/permanent-delete', (req, res) => {
   res.json({ success: true });
 });
 
-app.listen(process.env.PORT || 3000, () => console.log('Server running'));
+app.listen(process.env.PORT || 3000, () => console.log('Server running on http://localhost:3000'));
